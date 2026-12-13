@@ -16,6 +16,26 @@ New website (customers email Louise, same as today) → private pilot of the boo
 
 ---
 
+## Launch sessions — "Start launch session N" (agreed 13 Dec 2026)
+
+The phases below, cut into working sessions. Mark starts one by saying **"Start launch session N"**. The same table, with every open ticket placed, is on the [Launch steps overview](https://claude.ai/artifact/VdarGrhxZgy1iBcJwHVso3) page. Sessions 1–7 = pilot-ready, target 31 Dec 2026 (may slip into early January over Christmas). Mark each session ✅ here and on the overview page when it finishes.
+
+| # | Session | What we do | Tickets | Mark brings |
+|---|---------|-----------|---------|-------------|
+| 1 | Ship the database code update + cancel GoDaddy hosting | #129 update is done (13 Dec, uncommitted: supabase-js 2.39.3 → 2.120.0 with SRI, 369/369 green). Re-review the one change made after the review (`db: { retry: false }`), Mark does a practice card payment on TEST, ship with his OK. Then step 31 DNS check (nothing else on `160.153.0.161`), Mark cancels web hosting only (keep domain, DNS, M365), test email | #129, #69 | Practice card payment, GoDaddy login |
+| 2 | "Messages you'll see" page | Screenshot every pop-up on TEST, explain each, add to Training Hub, republish | #123 | A read-through |
+| 3 | Move part 1: new address | Settle the Netlify credits question, then steps 15–18: Netlify site with noindex + build-skip rules, `book` CNAME, Edge Function origin check, smoke test | #65 | Netlify decision, Netlify + GoDaddy logins |
+| 4 | Move part 2: finishing touches | Steps 19a/19b/19c/19: security headers (full suite + Stripe test), header links, HetrixTools repoint, `DASHBOARD_URL`; then repo private | #99, #113, #65, #104 | Practice card payment, HetrixTools + GitHub settings |
+| 5 | Security check: report | Whole-system audit of the finished setup; report only, no changes | #23 | Read the report and choose |
+| 6 | Security fixes | Fix what Mark chose; skip if the report is clean; may take two sessions | #23 | — |
+| 7 | Pilot-readiness checks | Prod waiting-list walkthrough re-run, step 19d Netlify credit check, Louise's bank details + dashboard practice, decide #124 | #3, #124, #65 | Mark + Louise, ~1 hour |
+| 8 | Start the private pilot | Steps 20–22: `payment_mode` → `bank_transfer` (Mark pastes), real test booking, Louise invites regulars | #66 | Mark + Louise, list of regulars |
+| 9 | Pilot check-in (repeat) | Step 23: fix pilot feedback, every week or two for 1–2 blocks | #66 | Louise's feedback |
+| 10 | Open to everyone | Steps 24–26 + revisit one-page booking | #67, #15 | Sanity login |
+| 11 | Card payments + wrap-up | Steps 27–30, then close #70 and the phase issues, update both roadmap pages | #68, #30, #70 | Stripe login, a bank card |
+
+---
+
 ## Key facts (checked 04 Jul 2026 — these answer your big questions)
 
 - **Your email will NOT break.** lg-pilates.co.uk email is Microsoft 365, bought through GoDaddy but a completely separate product from the web hosting. As long as you keep (1) the domain registration, (2) the DNS settings, and (3) the Microsoft 365 subscription, email works forever — even after the web hosting is cancelled.
