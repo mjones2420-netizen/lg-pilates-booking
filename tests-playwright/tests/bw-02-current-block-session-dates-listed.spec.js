@@ -37,9 +37,8 @@ function parsePillDate(pillText) {
   const day = parseInt(parts[0], 10);
   const mon = MONTH_INDEX[parts[1]];
   if (Number.isNaN(day) || mon === undefined) return null;
-  // Year not stored — assume the current calendar year for ordering. All
-  // dates in a single block span at most 12 weeks, so any month wrap is
-  // detectable via a descending pair (handled by the chronological check).
+  // Year not stored — ordinal within a year; a December → January step is
+  // handled as a New Year rollover by the chronological check below (#130).
   return mon * 100 + day;
 }
 
@@ -82,7 +81,16 @@ test.describe('BW-02 — Current block session dates are listed on the card', ()
     // confirm strictly ascending order. Belt-and-braces against a future
     // bug where buildCard() reordered the pills but the dates[] array
     // happened to also be wrong.
-    const ordinals = cleaned.map(parsePillDate);
+    // A block running over New Year goes "25 Dec" → "1 Jan": only that exact
+    // December → January step counts as a rollover (+1 year); any other
+    // backwards step is still a real ordering bug.
+    let yearOffset = 0;
+    const ordinals = cleaned.map(parsePillDate).map((o, i, all) => {
+      if (o === null) return null;
+      const before = i > 0 ? all[i - 1] : null;
+      if (before !== null && before >= 1100 && o < 100) yearOffset += 1200;
+      return o + yearOffset;
+    });
     for (let i = 1; i < ordinals.length; i++) {
       const prev = ordinals[i - 1];
       const curr = ordinals[i];

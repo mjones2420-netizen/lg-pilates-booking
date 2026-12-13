@@ -42,6 +42,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { resolveBlockDates } from './block-dates.mjs';
 
 const RESEND_API_URL = 'https://api.resend.com/emails';
 const DASHBOARD_URL = 'https://mjones2420-netizen.github.io/lg-pilates-booking/#dashboard';
@@ -81,17 +82,9 @@ function esc(s: unknown): string {
 }
 
 // Render the block-date "pills", greying out dates already in the past.
+// Years are resolved in block-dates.mjs so a block over New Year works (#130).
 function datePills(blockDates: string[]): string {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const months: Record<string, number> = {
-    Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
-    Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
-  };
-  return (blockDates || []).map((d) => {
-    const parts = String(d).split(' '); // e.g. ["5","May"]
-    const dt = new Date(new Date().getFullYear(), months[parts[1]] || 0, parseInt(parts[0]) || 1);
-    const past = dt < today;
+  return resolveBlockDates(blockDates, new Date()).map(({ label: d, past }) => {
     return past
       ? '<span style="display:inline-block;padding:3px 8px;border-radius:100px;font-size:11px;font-weight:500;margin:2px 3px 2px 0;background:#f0f0f0;color:#aaaaaa;border:1px solid #dddddd;">' + esc(d) + '</span>'
       : '<span style="display:inline-block;padding:3px 8px;border-radius:100px;font-size:11px;font-weight:500;margin:2px 3px 2px 0;background:#eef5f5;color:#2a6b6b;border:1px solid #cde0e0;">' + esc(d) + '</span>';
