@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.60.0",
-    "@supabase/supabase-js": "^2.39.3",
+    "@supabase/supabase-js": "^2.120.0",
     "dotenv": "^16.6.1",
     "pg": "^8.20.0"
   }

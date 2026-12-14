@@ -10,7 +10,7 @@
 <title>LG Pilates - Book a Class</title>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&family=Open+Sans:wght@300;400;500&family=Barlow:wght@400;600;700;800&family=Marcellus&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css" rel="stylesheet" integrity="sha384-PwEnNZvp50/uDLtKrd1s2D4Xe/y+fCVtEigigjik/PgHlDXUF1uJ32m7guk/XWYV" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <style>
 :root {
   --cream: #eef5f5;
@@ -1949,7 +1949,9 @@ const TEST_SUPABASE_KEY = "sb_publishable_RgKTW_ZdIxRVy2bBK4sDOw_Vgc65rS2";
 
 const SUPABASE_URL = IS_TEST_ENV ? TEST_SUPABASE_URL : PROD_SUPABASE_URL;
 const SUPABASE_KEY = IS_TEST_ENV ? TEST_SUPABASE_KEY : PROD_SUPABASE_KEY;
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// retry:false keeps 2.39.3 behaviour (#129): newer supabase-js retries failed
+// reads for ~7s, which would delay the "couldn't load" / Try again states (#93).
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { db: { retry: false } });
 
 // Versions of the wording customers agree to (#90/#91). Each must match a
 // terms_versions row whose body is the rendered text of #tcs-text /
