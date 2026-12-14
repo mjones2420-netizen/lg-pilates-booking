@@ -1,5 +1,5 @@
 # LG PILATES BOOKING SYSTEM — CLAUDE CODE CONTEXT
-Last updated: 13 Dec 2026 (session 121 — #130 email dates, launch sessions plan)
+Last updated: 14 Dec 2026 (session 122 — launch session 1: #129 live, GoDaddy hosting cancelled, #132 bookings@ plan)
 
 > This file = rules + current snapshot + gotchas. Read on demand:
 > - `context.txt` — full schema, fixtures, front-end detail
