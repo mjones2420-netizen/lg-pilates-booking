@@ -1,4 +1,5 @@
 <title>LG Pilates Training Hub</title>
+<meta name="claude:search" content="A step-by-step training handbook for the LG Pilates class booking system. Short lessons with screenshots cover bookings, payments, cancellations, waiting lists and new blocks, with progress ticks. Reference pages explain every email and pop-up message, common client questions and a glossary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap">
@@ -77,6 +78,12 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
   .email-fig { grid-template-columns: 1fr; gap: 10px; }
   .email-fig figcaption { order: 0; }
 }
+.msg-fig { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); margin: 0; }
+.msg-fig figcaption { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink); padding-left: 14px; border-left: 3px solid var(--line); }
+.msg-fig figcaption p { margin: 0; }
+.msg-fig figcaption p + p { margin-top: 6px; }
+.msg-fig.act figcaption { border-left-color: var(--amber); }
+@media (max-width: 720px) { .msg-fig { grid-template-columns: minmax(0, 1fr); gap: 10px; } .msg-fig img { max-width: 260px; } }
 .status-table { overflow-x: auto; max-width: 100%; }
 .status-table tbody th { text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--ink); white-space: nowrap; padding-right: 16px; }
 table { border-collapse: collapse; font-size: 14px; min-width: 420px; }
@@ -826,7 +833,7 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   <p class="eyebrow">Part 4 · Occasional jobs · Lesson 4.3</p>
   <h1>Backups: keep your own copy</h1>
   <p class="situation">It's the end of a block. You want a copy of all your bookings saved safely, just in case.</p>
-  <p><strong>This matters.</strong> The system doesn't currently make automatic backups. The export on this page is your safety net.</p>
+  <p>The system backs itself up automatically every night, and Mark gets an alert if that fails. The export on this page is an extra copy you can open and read yourself.</p>
   <ol class="steps">
     <li>Open <span class="ui">Backup &amp; export</span>.</li>
     <li>Click <span class="ui">Export everything (single file)</span>. A spreadsheet file downloads.</li>
@@ -847,7 +854,7 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
     <ul>
       <li><strong>The full backup includes clients' health forms, phone numbers and emails.</strong> Keep it private: never email it or leave it on a shared computer.</li>
       <li>Delete old backup files you no longer need.</li>
-      <li>Automatic backups are on Mark's list.</li>
+      <li>If something looks lost or deleted by mistake, tell Mark straight away. He can look for it in the nightly backups.</li>
     </ul>
   </div>
 </template>
@@ -955,6 +962,214 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   </figure>
 </template>
 
+<template id="L-R.4">
+  <p class="eyebrow">Reference</p>
+  <h1>Messages you'll see</h1>
+  <p>Every pop-up message the booking system can show, what it means and what to do. Use it when a client says "it told me…", or when one appears on your own screen. Each message stays up until someone presses OK.</p>
+  <p class="note">A green tick means good news. An "i" means there's something to know.</p>
+
+  <h2>Messages clients see</h2>
+
+  <h3>Booking and paying</h3>
+  <figure class="msg-fig">
+    <img src="{{img:msg-bk-full}}" alt="Pop-up message: Sorry — this class just became full. Please try another block." loading="lazy">
+    <figcaption><p>Someone else took the last space while they were filling in the form. They haven't been booked or charged.</p><p><strong>What to do:</strong> Point them to the waiting list or another class.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-bk-already}}" alt="Pop-up message: You already have a booking on this block." loading="lazy">
+    <figcaption><p>They already have a place on this block, so it won't book them twice.</p><p><strong>What to do:</strong> Find them in All bookings and reassure them.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-bk-wrong}}" alt="Pop-up message: Something went wrong. Please try again." loading="lazy">
+    <figcaption><p>Something failed, often a patchy internet connection. It can also appear when joining a waiting list.</p><p><strong>What to do:</strong> Check All bookings (or Waiting lists) first, in case it did go through. If not, ask them to try again. If it keeps happening, tell Mark.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-bk-paystart}}" alt="Pop-up message: Payment could not be started. Please try again." loading="lazy">
+    <figcaption><p>The card payment page didn't open. No money has been taken.</p><p><strong>What to do:</strong> Ask them to try again in a few minutes. If it happens twice, tell Mark.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-bk-paynot}}" alt="Pop-up message: Payment was not completed — you can try again." loading="lazy">
+    <figcaption><p>They pressed back or closed the card page before paying. They're not booked and haven't been charged.</p><p><strong>What to do:</strong> They can book again when they're ready.</p></figcaption>
+  </figure>
+  <figure class="msg-fig act">
+    <img src="{{img:msg-bk-payfail}}" alt="Pop-up message: Payment received. We couldn&#x27;t secure your place. The class filled up while you were paying, and Louise will be in touch." loading="lazy">
+    <figcaption><p>Rare. They paid by card, but the last space went while they were paying. <strong>Their money has been taken and they have no place.</strong> You also get an "Action needed" email.</p><p><strong>What to do:</strong> Contact them. Refund them in Stripe, or offer another class.</p></figcaption>
+  </figure>
+
+  <h3>Joining a waiting list</h3>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-duplicate}}" alt="Pop-up message: You&#x27;re already on the waiting list for this block." loading="lazy">
+    <figcaption><p>They joined this list earlier, so they're still in the queue.</p><p><strong>What to do:</strong> Nothing.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-space}}" alt="Pop-up message: Good news — a space has just opened up. Close this and book it." loading="lazy">
+    <figcaption><p>A space came free while they were filling in the form. The green tick means good news.</p><p><strong>What to do:</strong> They should book it like any other class.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-booked}}" alt="Pop-up message: You&#x27;ve already got a place on this block." loading="lazy">
+    <figcaption><p>They're already booked on this block, so they don't need the waiting list.</p><p><strong>What to do:</strong> Find them in All bookings and reassure them.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-listfull}}" alt="Pop-up message: The waiting list for this block is full. Please email Louise directly." loading="lazy">
+    <figcaption><p>This block's waiting list has reached its limit.</p><p><strong>What to do:</strong> Expect an email from them. Suggest another class or the next block.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-gone}}" alt="Pop-up message: That block is no longer available." loading="lazy">
+    <figcaption><p>The block ended or was taken off the timetable while they had the page open.</p><p><strong>What to do:</strong> Ask them to refresh the page and pick another block.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-missing}}" alt="Pop-up message: Please fill in your name, email and phone number." loading="lazy">
+    <figcaption><p>Something on the form was left blank.</p><p><strong>What to do:</strong> They fill in the gaps and try again.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-invalid}}" alt="Pop-up message: Please check your email address and phone number." loading="lazy">
+    <figcaption><p>The email address or phone number doesn't look right. The phone number needs 11 digits.</p><p><strong>What to do:</strong> They correct it and try again.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-ratelimit}}" alt="Pop-up message: Too many attempts. Please try again later, or email Louise directly." loading="lazy">
+    <figcaption><p>Too many tries in a short time from the same internet connection. It's a safety limit.</p><p><strong>What to do:</strong> Ask them to try again later.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-noemail}}" alt="Pop-up message: We saved your request but couldn&#x27;t send the email just now. Please press “Resend the email”." loading="lazy">
+    <figcaption><p>Their details are saved, but the confirmation email didn't send. <strong>They're not in the queue until they click the link in that email.</strong></p><p><strong>What to do:</strong> They press <strong>Resend the email</strong>. If it still doesn't arrive, tell Mark.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-resendfail}}" alt="Pop-up message: We couldn&#x27;t send the email just now. Please try again in a minute." loading="lazy">
+    <figcaption><p>They pressed Resend and the email failed again.</p><p><strong>What to do:</strong> They wait a minute and try again. If it keeps failing, tell Mark.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-wl-resendlimit}}" alt="Pop-up message: We&#x27;ve already sent that email several times. Please check your junk folder, or email Louise directly." loading="lazy">
+    <figcaption><p>The confirmation email has been sent as many times as the system allows.</p><p><strong>What to do:</strong> Ask them to check their junk folder for bookings@lg-pilates.co.uk.</p></figcaption>
+  </figure>
+
+  <h3>Clicking the link to confirm a waiting list place</h3>
+  <figure class="msg-fig">
+    <img src="{{img:msg-cf-already}}" alt="Pop-up message: You&#x27;re already on the waiting list — you&#x27;re number 2 in the queue." loading="lazy">
+    <figcaption><p>They clicked the link twice. They're in the queue, and this shows their place.</p><p><strong>What to do:</strong> Nothing.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-cf-confirmed}}" alt="Pop-up message: You&#x27;ve already confirmed this waiting list place." loading="lazy">
+    <figcaption><p>They confirmed earlier and are no longer waiting, for example because they've since been booked or removed.</p><p><strong>What to do:</strong> If they're unsure, check Waiting lists and All bookings.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-cf-space}}" alt="Pop-up message: Good news — a space has opened up, so you don&#x27;t need the waiting list. Press OK to book it." loading="lazy">
+    <figcaption><p>A space came free before they confirmed. Pressing OK opens the booking form.</p><p><strong>What to do:</strong> They should book straight away, because the space isn't being held for them.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-cf-expired}}" alt="Pop-up message: That link has expired. Please join the waiting list again — it only takes a minute." loading="lazy">
+    <figcaption><p>The link lasts 24 hours and they clicked it too late. They're not in the queue.</p><p><strong>What to do:</strong> They join the waiting list again.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-cf-invalid}}" alt="Pop-up message: That link is no longer valid. Please join the waiting list again, or contact Louise." loading="lazy">
+    <figcaption><p>The system doesn't recognise the link. They're not in the queue from this link.</p><p><strong>What to do:</strong> They join the waiting list again.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-cf-gone}}" alt="Pop-up message: That class is no longer taking bookings. Please contact Louise." loading="lazy">
+    <figcaption><p>The block has ended or been removed since they asked to join.</p><p><strong>What to do:</strong> Suggest another class or the next block.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-cf-listfull}}" alt="Pop-up message: Sorry — the waiting list filled up before you confirmed. Please email Louise directly." loading="lazy">
+    <figcaption><p>The list reached its limit before they clicked the link. They're not in the queue.</p><p><strong>What to do:</strong> Expect an email from them. Suggest another class or the next block.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-cf-incomplete}}" alt="Pop-up message: That link is not complete. Please use the full link from your email, or contact Louise." loading="lazy">
+    <figcaption><p>Part of the link is missing, usually because it was copied or split by their email app.</p><p><strong>What to do:</strong> They click the button in the email itself, rather than copying the link.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-cf-nocheck}}" alt="Pop-up message: We couldn&#x27;t check that link just now. Please refresh to try again." loading="lazy">
+    <figcaption><p>Usually a patchy internet connection. The link is still good.</p><p><strong>What to do:</strong> They refresh the page. If it keeps happening, tell Mark.</p></figcaption>
+  </figure>
+
+  <h3>Clicking the booking link you offered</h3>
+  <figure class="msg-fig">
+    <img src="{{img:msg-of-invalid}}" alt="Pop-up message: That booking link is no longer valid. Please contact Louise." loading="lazy">
+    <figcaption><p>The link has been used, or you released the hold.</p><p><strong>What to do:</strong> Check All bookings and Waiting lists. If they still need a space, offer it again (2.5).</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-of-gone}}" alt="Pop-up message: That reserved space is no longer available." loading="lazy">
+    <figcaption><p>The hold was released while they were filling in the form. They're not booked.</p><p><strong>What to do:</strong> If there's still a space, offer it again (2.5).</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-of-mismatch}}" alt="Pop-up message: That reserved space belongs to a different email address." loading="lazy">
+    <figcaption><p>They changed the email address. The link only works for the person you offered the space to.</p><p><strong>What to do:</strong> They use the email address they joined the waiting list with.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-of-incomplete}}" alt="Pop-up message: That booking link is not complete. Please use the full link from your email, or contact Louise." loading="lazy">
+    <figcaption><p>Part of the link is missing, usually because it was copied or split by their email app.</p><p><strong>What to do:</strong> They click the button in the email, or you send a fresh copy with <strong>Copy link</strong> (2.5).</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-of-nocheck}}" alt="Pop-up message: We couldn&#x27;t check that booking link just now. Please refresh to try again." loading="lazy">
+    <figcaption><p>Usually a patchy internet connection. The space is still held for them.</p><p><strong>What to do:</strong> They refresh the page. If it keeps happening, tell Mark.</p></figcaption>
+  </figure>
+
+  <h2>Messages you see in the Dashboard</h2>
+  <p>Some messages mention "the console". That's a technical log for Mark, so you can ignore that part.</p>
+
+  <h3>The ones to act on</h3>
+  <figure class="msg-fig act">
+    <img src="{{img:msg-ad-refund}}" alt="Pop-up message: Stripe refund failed. Not marked refunded. See console." loading="lazy">
+    <figcaption><p>The card refund didn't go through, and the client is still marked as not refunded.</p><p><strong>What to do:</strong> Look up the payment in Stripe before you try again, to make sure no refund is showing. If it fails twice, tell Mark.</p></figcaption>
+  </figure>
+  <figure class="msg-fig act">
+    <img src="{{img:msg-ad-updating}}" alt="Pop-up message: Error updating. See console." loading="lazy">
+    <figcaption><p>You clicked Mark Refunded and something failed. <strong>For a card payment, the money may already have gone back.</strong></p><p><strong>What to do:</strong> Don't click Mark Refunded again yet. Check the payment in Stripe first, or you could refund them twice. If a refund is showing there, tell Mark.</p></figcaption>
+  </figure>
+  <figure class="msg-fig act">
+    <img src="{{img:msg-ad-offeremail}}" alt="Pop-up message: Space offered, but the email did not send — use Copy link to send it yourself." loading="lazy">
+    <figcaption><p>The space is held for them, but <strong>they don't know</strong>, because the email didn't go.</p><p><strong>What to do:</strong> On Waiting lists, use <strong>Copy link</strong> and send it to them yourself.</p></figcaption>
+  </figure>
+  <figure class="msg-fig act">
+    <img src="{{img:msg-ad-partial}}" alt="Pop-up message: Sent to 9 of 11 clients" loading="lazy">
+    <figcaption><p>You emailed a block and some of the emails didn't go. The numbers will match your class.</p><p><strong>What to do:</strong> Don't send it to everyone again. Tell Mark, who can look up who missed it.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-ad-copy}}" alt="Pop-up message: Could not copy automatically — the link is in the browser console." loading="lazy">
+    <figcaption><p>The booking link wasn't copied.</p><p><strong>What to do:</strong> Refresh the page and try Copy link again. If it still won't copy, tell Mark.</p></figcaption>
+  </figure>
+  <figure class="msg-fig">
+    <img src="{{img:msg-ad-nospace}}" alt="Pop-up message: There is no free seat on that block right now. Release a hold first." loading="lazy">
+    <figcaption><p>You tried to offer a space, but every seat is booked or already held for someone.</p><p><strong>What to do:</strong> Wait for a seat to come free, or release a hold you no longer need (2.5).</p></figcaption>
+  </figure>
+
+  <h3>Everything else</h3>
+  <figure class="msg-fig">
+    <img src="{{img:msg-ad-error}}" alt="Pop-up message: Error saving class." loading="lazy">
+    <figcaption><p>Most other problem messages look like this one, and the advice is the same for all of them.</p><p><strong>What to do:</strong> refresh the page and check whether your change was saved. If it wasn't, try once more. If it fails again, send Mark a screenshot.</p></figcaption>
+  </figure>
+  <div class="status-table">
+    <table>
+      <thead><tr><th>Where you are</th><th>What it might say</th></tr></thead>
+      <tbody>
+        <tr><th>Bookings</th><td>Error confirming booking · Error removing booking</td></tr>
+        <tr><th>Classes and blocks</th><td>Error saving class · Error deleting class · Error adding block · Error updating block · Error deleting block</td></tr>
+        <tr><th>Clients</th><td>Error updating priority · Error deleting customer · Couldn't delete this client · Couldn't delete the health form · Couldn't download this client's data</td></tr>
+        <tr><th>Catch-up swaps</th><td>Error removing swap</td></tr>
+        <tr><th>Waiting lists</th><td>Error offering the space · Error releasing the hold · Error removing them</td></tr>
+        <tr><th>Cancellations</th><td>Error exporting cancellations</td></tr>
+        <tr><th>Settings</th><td>Error saving settings</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Reminders</h3>
+  <p>These aren't faults. They tell you what's missing or what has changed.</p>
+  <div class="status-table">
+    <table>
+      <thead><tr><th>What it says</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Please enter a subject · Please enter a message</td><td>Fill in the missing part of your Email Block message</td></tr>
+        <tr><td>No clients to email on this block</td><td>Nobody is booked on it, so there's no one to send to</td></tr>
+        <tr><td>Please fill in all bank details · Please select a payment method</td><td>Complete that part of Settings, then save</td></tr>
+        <tr><td>Anything about a "Stripe publishable key"</td><td>Leave it and ask Mark</td></tr>
+        <tr><td>No cancellations to export</td><td>The list is empty, so there's nothing to download</td></tr>
+        <tr><td>They have already been offered a space · There is no hold to release · That waiting-list entry has already gone · That hold is no longer active · That link has changed since the page loaded</td><td>Your page was out of date. Refresh it and look again</td></tr>
+        <tr><td>Saved, but the list didn't refresh · Could not refresh the list</td><td>Your change was saved. Refresh the page to see it</td></tr>
+        <tr><td>You need to be signed in as an admin to do that</td><td>Log in to the Dashboard again</td></tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+
 <template id="L-R.2">
   <p class="eyebrow">Reference</p>
   <h1>"A client says…" problem-solver</h1>
@@ -971,7 +1186,8 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
         <tr><td>"Can I come on Friday instead this week?"</td><td>A one-week swap</td><td>Record a catch-up swap (2.4)</td></tr>
         <tr><td>"I need to cancel."</td><td>They can't cancel online</td><td>Remove from Block and sort the refund (2.3). 48 hours' notice applies.</td></tr>
         <tr><td>"It won't let me book."</td><td>Often the age check (18+) or an 11-digit phone number</td><td>Ask what message they see</td></tr>
-        <tr><td>Anything else, or an error message</td><td>–</td><td>Screenshot it and send it to Mark</td></tr>
+        <tr><td>"A message popped up saying…"</td><td>Depends on the message</td><td>Look it up in Messages you'll see</td></tr>
+        <tr><td>Anything else</td><td>–</td><td>Ask for a screenshot and send it to Mark</td></tr>
       </tbody>
     </table>
   </div>
@@ -1035,6 +1251,7 @@ const PARTS = [
   ] },
   { title: "Reference", lessons: [
     { id: "R.1", title: "Which emails go out when", noTick: true },
+    { id: "R.4", title: "Messages you'll see", noTick: true },
     { id: "R.2", title: "“A client says…”", noTick: true },
     { id: "R.3", title: "Glossary", noTick: true },
   ] },
