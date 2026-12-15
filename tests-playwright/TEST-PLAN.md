@@ -1,7 +1,7 @@
 # LG Pilates Booking System — Test Plan
 
-**Last updated:** 13 Dec 2026
-**Total tests:** 369
+**Last updated:** 15 Dec 2026
+**Total tests:** 371
 **Test framework:** Playwright
 **Test database:** `lg-pilates-test` (Supabase project `ngzfhamjuviwfwuncrjo`)
 
@@ -308,7 +308,7 @@ npx playwright show-report   # video, trace and screenshots after a run
 | `sec-16-waitlist-join-rate-limit.spec.js` | SEC-16d — a caller-supplied X-Forwarded-For does not buy a fresh budget |
 | `sec-16-waitlist-join-rate-limit.spec.js` | SEC-16e — the function applies the browser field rules itself |
 
-## Stripe (ST) — 30 tests
+## Stripe (ST) — 32 tests
 
 | Spec file | Test |
 |---|---|
@@ -342,6 +342,8 @@ npx playwright show-report   # video, trace and screenshots after a run
 | `st-29-webhook-failure-client-email-nonfatal.spec.js` | CLASS_FULL after payment still returns booking_failed_after_payment, pending retained, no booking |
 | `st-30-email-dates-over-new-year.spec.js` | emailed in December: January sessions are next year and not past |
 | `st-30-email-dates-over-new-year.spec.js` | emailed in January: December sessions are last year and past |
+| `st-31-test-mode-survives-stripe-return.spec.js` | success and cancel return links keep env=test |
+| `st-31-test-mode-survives-stripe-return.spec.js` | following each return link lands in test mode |
 
 ## Refund Sync (RF) — 9 tests
 

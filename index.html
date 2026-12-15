@@ -3439,8 +3439,10 @@ function confirmBooking(){
             amount_pence:Math.round(calcProrata(blk).totalPrice*100),
             class_name:c.name,
             parq_data:pendingParq,
-            success_url:window.location.origin+window.location.pathname+"?payment=success&session_id={CHECKOUT_SESSION_ID}",
-            cancel_url:window.location.origin+window.location.pathname+"?payment=cancelled",
+            // Test-mode payments must come back in test mode, or the return
+            // screen checks the LIVE database for the booking (#131).
+            success_url:window.location.origin+window.location.pathname+"?"+(IS_TEST_ENV?"env=test&":"")+"payment=success&session_id={CHECKOUT_SESSION_ID}",
+            cancel_url:window.location.origin+window.location.pathname+"?"+(IS_TEST_ENV?"env=test&":"")+"payment=cancelled",
             // stripe-checkout validates the hold BEFORE contacting Stripe, so a
             // dead token fails without anyone being charged (#74).
             offer_token:(offerState && offerState.blockId===blk.id)?offerState.token:null,
