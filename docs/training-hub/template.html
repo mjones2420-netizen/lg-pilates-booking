@@ -782,7 +782,7 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   <ol class="steps">
     <li>Open <span class="ui">Settings</span>.</li>
     <li><strong>Bank details:</strong> the account name, sort code and account number clients see when they pay by bank transfer.</li>
-    <li><strong>Notification email:</strong> where your alerts go (see the email list in Reference).</li>
+    <li><strong>Notification email:</strong> where your alerts go (see the email list in Reference), and where clients' replies to booking emails go. Clients can see this address when they reply.</li>
     <li>Click <span class="ui">Save Settings</span> under the part you changed.</li>
   </ol>
   <figure>
@@ -892,7 +892,7 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   <p class="eyebrow">Reference</p>
   <h1>Which emails go out when</h1>
   <p>Every email the system sends, to clients and to you, as it really looks. They're filled in with a made-up client (Sarah Thompson) and made-up bank details. Use them when a client says "I got an email saying…".</p>
-  <p class="note">Emails come from bookings@lg-pilates.co.uk. Your alerts go to the notification email in Settings. The practice copy never sends real emails. No email goes out for a catch-up swap, releasing a hold or removing someone from a waiting list: tell them yourself.</p>
+  <p class="note">Emails come from bookings@lg-pilates.co.uk. Your alerts, and clients' replies to these emails, go to the notification email in Settings. Check your junk folder now and then in case a reply lands there. The practice copy never sends real emails. No email goes out for a catch-up swap, releasing a hold or removing someone from a waiting list: tell them yourself.</p>
 
   <h3>Client books, paying by bank transfer</h3>
   <figure class="email-fig">
@@ -1132,6 +1132,10 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   </figure>
 
   <h3>Everything else</h3>
+  <figure class="msg-fig">
+    <img src="{{img:msg-ad-notifyemail}}" alt="Pop-up message: Please check the notification email address. It doesn&#x27;t look right." loading="lazy">
+    <figcaption><p>The notification email in Settings has a typo, so nothing on that page was saved.</p><p><strong>What to do:</strong> Check it for a missing dot, a double dot or a space, then save again.</p></figcaption>
+  </figure>
   <figure class="msg-fig">
     <img src="{{img:msg-ad-error}}" alt="Pop-up message: Error saving class." loading="lazy">
     <figcaption><p>Most other problem messages look like this one, and the advice is the same for all of them.</p><p><strong>What to do:</strong> refresh the page and check whether your change was saved. If it wasn't, try once more. If it fails again, send Mark a screenshot.</p></figcaption>

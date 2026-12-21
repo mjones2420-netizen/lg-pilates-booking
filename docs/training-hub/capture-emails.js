@@ -39,7 +39,7 @@ function loadSendEmail() {
   const src = stripTypeScriptTypes(fs.readFileSync(path.join(REPO, file), 'utf8'), { mode: 'strip' });
   const origins = src.slice(src.indexOf('const ALLOWED_ORIGINS'), src.indexOf('];', src.indexOf('const ALLOWED_ORIGINS')) + 2);
   const names = ['DASHBOARD_URL', 'DEFAULT_APP_URL', 'esc', 'datePills', 'buildReservedEmailHtml', 'buildConfirmedEmailHtml',
-    'buildAdminAlertEmailHtml', 'buildOfferLink', 'buildWaitlistJoinedAlertHtml', 'buildWaitlistOfferHtml'];
+    'buildAdminAlertEmailHtml', 'buildAppLink', 'buildOfferLink', 'buildWaitlistJoinedAlertHtml', 'buildWaitlistOfferHtml'];
   const code = origins + '\n' + names.map(n => extract(src, n)).join('\n') + '\n({' + names.join(',') + '})';
   // datePills imports resolveBlockDates from block-dates.mjs (#130): supply the real one.
   const { resolveBlockDates } = require(path.join(REPO, 'supabase/functions/send-email/block-dates.mjs'));

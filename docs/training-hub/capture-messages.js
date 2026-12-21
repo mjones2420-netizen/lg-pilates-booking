@@ -51,6 +51,7 @@ const LOUISE = [
   ['ad-nospace', 'There is no free seat on that block right now. Release a hold first.'],
   ['ad-partial', 'Sent to {9} of {11} clients'],
   ['ad-error', 'Error saving class.'],
+  ['ad-notifyemail', "Please check the notification email address. It doesn't look right."],
 ];
 
 // Literal pieces around {n} must all appear in index.html.

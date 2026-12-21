@@ -29,9 +29,9 @@ These are the events that send an email automatically:
 ## Sender address
 
 - **Sent from:** `bookings@lg-pilates.co.uk`
-- **Replies go to:** `bookings@lg-pilates.co.uk`, which forwards to Mark's inbox (mjones970@live.co.uk) during testing — to be changed to Louise's email once live
+- **Replies go to:** the Notification email in the dashboard Settings (`settings.admin_email`), sent as the reply-to on every email (#132, live 21 Dec 2026). Mark's address while testing; switches to Louise's before the pilot (#135)
 - **Note:** When Louise replies to a client, it will show her personal email as the sender. This is acceptable for now.
-- **Mailbox:** A GoDaddy Microsoft 365 Email Essentials mailbox exists at `bookings@lg-pilates.co.uk`. This is the "nice to have full mailbox" item from the original spec — purchased during pre-build setup.
+- **Mailbox:** A GoDaddy Microsoft 365 Email Essentials mailbox exists at `bookings@lg-pilates.co.uk`. This is the "nice to have full mailbox" item from the original spec — purchased during pre-build setup. Nobody reads it and nothing in the booking system relies on it; to be retired before 6 Jun 2027 (#136).
 
 ---
 
@@ -134,7 +134,7 @@ Steps:
 - Email template content: class name, venue, day/time, block date range, amount due, bank details, payment reference (`FirstName LastName Day`), 48-hour deadline, what to bring
 - "What to bring" wording agreed: arrive no more than 10 minutes before the session starts
 - `page.route()` intercept in SE-12 means CI runs never touch Resend — zero log noise
-- `bookings@lg-pilates.co.uk` replies forward to Mark's inbox during testing
+- Replies: superseded by #132, see "Sender address" above
 
 **Sign-off:** ✅ Complete — Session 3 next.
 
@@ -258,7 +258,7 @@ Additional changes in this session:
 
 - [x] "What to bring" section included — wording agreed Session 7
 - [x] Exact wording for all email templates — agreed and applied Session 7
-- [ ] When to switch forwarding from Mark's inbox to Louise's personal email
+- [x] When to switch from Mark's inbox to Louise's personal email — just before the pilot, by changing the Notification email in Settings (#135)
 
 ---
 
