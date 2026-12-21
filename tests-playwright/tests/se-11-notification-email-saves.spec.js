@@ -57,3 +57,23 @@ test('SE-11 — admin saves notification email and value persists to DB', async 
   );
   expect(rows[0].value).toBe(NEW_EMAIL);
 });
+
+test('SE-11b — a mistyped notification email is refused and the old one kept (#132)', async ({ page }) => {
+  test.skip(!process.env.TEST_APP_URL, 'TEST_APP_URL not set');
+
+  await page.goto(APP_PATH);
+  await expect(page.locator('#test-mode-banner.on')).toBeVisible();
+  await loginAsAdmin(page);
+  await page.locator('#dbnav-settings').click();
+  await expect(page.locator('#dbnav-settings.on')).toBeVisible();
+  await expect(page.locator('#setting-admin-email')).toHaveValue(ORIG_EMAIL);
+
+  // Customer replies go to this address, and send-email ignores a malformed
+  // one, so saving a typo would silently lose replies.
+  await page.locator('#setting-admin-email').fill('se11@test..example');
+  await page.locator('button[onclick="saveSettings()"]').nth(1).click();
+  await expect(page.locator('#notice-msg')).toHaveText("Please check the notification email address. It doesn't look right.");
+
+  const { rows } = await pool.query(`SELECT value FROM settings WHERE key = 'admin_email'`);
+  expect(rows[0].value).toBe(ORIG_EMAIL);
+});

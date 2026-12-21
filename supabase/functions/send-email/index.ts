@@ -43,6 +43,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { resolveBlockDates } from './block-dates.mjs';
+import { resolveReplyTo } from './reply-to.mjs';
 
 const RESEND_API_URL = 'https://api.resend.com/emails';
 const DASHBOARD_URL = 'https://mjones2420-netizen.github.io/lg-pilates-booking/#dashboard';
@@ -149,7 +150,7 @@ function buildReservedEmailHtml(o: EmailContext): string {
     + '<p style="font-size:13px;color:#4a6060;line-height:1.7;margin:0 0 20px;">Please wear comfortable clothing suitable for movement. Bring a mat if you have one &mdash; mats are also available to borrow. Please arrive no more than 10 minutes before the session starts.</p>'
     + '</td></tr>'
     + '<tr><td style="background:#eef5f5;padding:16px 32px;text-align:center;">'
-    + '<div style="font-size:11px;color:#8aabab;line-height:1.6;">Questions? Reply to this email or contact Louise at <a href="mailto:bookings@lg-pilates.co.uk" style="color:#3a8a8a;text-decoration:none;">bookings@lg-pilates.co.uk</a><br>LG Pilates &middot; Baildon &amp; Guiseley</div>'
+    + '<div style="font-size:11px;color:#8aabab;line-height:1.6;">Questions? Just reply to this email.<br>LG Pilates &middot; Baildon &amp; Guiseley</div>'
     + '</td></tr>'
     + '</table>'
     + '</td></tr></table>'
@@ -186,7 +187,7 @@ function buildConfirmedEmailHtml(o: EmailContext): string {
     + '<p style="font-size:13px;color:#4a6060;line-height:1.7;margin:0 0 20px;">Please wear comfortable clothing and bring a water bottle. Please arrive no more than 10 minutes before the session starts.</p>'
     + '</td></tr>'
     + '<tr><td style="background:#eef5f5;padding:16px 32px;text-align:center;">'
-    + '<div style="font-size:11px;color:#8aabab;line-height:1.6;">Questions? Reply to this email or contact Louise at <a href="mailto:bookings@lg-pilates.co.uk" style="color:#3a8a8a;text-decoration:none;">bookings@lg-pilates.co.uk</a><br>LG Pilates &middot; Baildon &amp; Guiseley</div>'
+    + '<div style="font-size:11px;color:#8aabab;line-height:1.6;">Questions? Just reply to this email.<br>LG Pilates &middot; Baildon &amp; Guiseley</div>'
     + '</td></tr>'
     + '</table>'
     + '</td></tr></table>'
@@ -390,7 +391,7 @@ function buildWaitlistOfferHtml(o: WaitlistContext, offerLink: string): string {
     + '<p style="font-size:13px;color:#4a6060;line-height:1.7;margin:0;">No longer need the space? Just reply to this email and we will pass it to the next person.</p>'
     + '</td></tr>'
     + '<tr><td style="background:#eef5f5;padding:16px 32px;text-align:center;">'
-    + '<div style="font-size:11px;color:#8aabab;line-height:1.6;">Questions? Reply to this email or contact Louise at <a href="mailto:bookings@lg-pilates.co.uk" style="color:#3a8a8a;text-decoration:none;">bookings@lg-pilates.co.uk</a><br>LG Pilates &middot; Baildon &amp; Guiseley</div>'
+    + '<div style="font-size:11px;color:#8aabab;line-height:1.6;">Questions? Just reply to this email.<br>LG Pilates &middot; Baildon &amp; Guiseley</div>'
     + '</td></tr>'
     + '</table>'
     + '</td></tr></table>'
@@ -429,7 +430,7 @@ function buildWaitlistConfirmHtml(o: WaitlistRequestContext, confirmLink: string
     + '<p style="font-size:13px;color:#4a6060;line-height:1.7;margin:0;">Didn&rsquo;t ask to join? You can ignore this email &mdash; nothing happens unless the button is clicked.</p>'
     + '</td></tr>'
     + '<tr><td style="background:#eef5f5;padding:16px 32px;text-align:center;">'
-    + '<div style="font-size:11px;color:#8aabab;line-height:1.6;">Questions? Contact Louise at <a href="mailto:bookings@lg-pilates.co.uk" style="color:#3a8a8a;text-decoration:none;">bookings@lg-pilates.co.uk</a><br>LG Pilates &middot; Baildon &amp; Guiseley</div>'
+    + '<div style="font-size:11px;color:#8aabab;line-height:1.6;">Questions? Just reply to this email.<br>LG Pilates &middot; Baildon &amp; Guiseley</div>'
     + '</td></tr>'
     + '</table>'
     + '</td></tr></table>'
@@ -553,6 +554,25 @@ async function requireTrustedCaller(
   return null;
 }
 
+// The reply-to address: settings.admin_email, the dashboard's "Notification
+// email". Never throws: on any problem the email still goes out, without a
+// reply-to.
+async function loadReplyTo(supabaseUrl: string, supabaseServiceKey: string): Promise<string | null> {
+  let replyTo: string | null = null;
+  try {
+    const { data, error } = await createClient(supabaseUrl, supabaseServiceKey)
+      .from('settings').select('value').eq('key', 'admin_email').maybeSingle();
+    if (error) console.error('send-email reply-to lookup error:', error);
+    replyTo = resolveReplyTo(data?.value);
+  } catch (err) {
+    console.error('send-email reply-to lookup error:', err);
+  }
+  if (!replyTo) {
+    console.error('Notification email is missing or invalid; replies will go to the unread bookings@ inbox');
+  }
+  return replyTo;
+}
+
 serve(async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders(req) });
@@ -585,6 +605,12 @@ serve(async (req: Request) => {
     // the email sends for real.
     const testBypassAllowed = Deno.env.get('TEST_BYPASS_ENABLED') === 'true';
     const isTest = isTestRequested === true && testBypassAllowed;
+
+    // Replies go to the Settings notification email, not the unread bookings@
+    // inbox (#132). Same address as the alerts, so there is one place to change.
+    // Looked up BEFORE any one-shot stamp is claimed: if this stalled after the
+    // claim, the email would be lost and every retry refused.
+    const replyTo = await loadReplyTo(supabaseUrl, supabaseServiceKey);
 
     let recipient: string;
     let subject: string;
@@ -845,6 +871,7 @@ serve(async (req: Request) => {
             to: [recipient],
             subject,
             html,
+            ...(replyTo ? { reply_to: replyTo } : {}),
           }),
         });
       } catch (fetchErr) {
@@ -863,7 +890,7 @@ serve(async (req: Request) => {
     // lets the Playwright suite assert on the server-built template. In prod
     // isTest is false for real traffic, so nothing is echoed.
     return json(
-      echoHtml ? { id: data.id, to: recipient, subject, html } : { id: data.id },
+      echoHtml ? { id: data.id, to: recipient, subject, html, reply_to: replyTo } : { id: data.id },
       200,
       req,
     );

@@ -1,7 +1,7 @@
 # LG Pilates Booking System — Test Plan
 
-**Last updated:** 15 Dec 2026
-**Total tests:** 371
+**Last updated:** 21 Dec 2026
+**Total tests:** 375
 **Test framework:** Playwright
 **Test database:** `lg-pilates-test` (Supabase project `ngzfhamjuviwfwuncrjo`)
 
@@ -203,7 +203,7 @@ npx playwright show-report   # video, trace and screenshots after a run
 | `sd-07-timetable-load-failure.spec.js` | failed load shows Try again, not "No classes available", and Try again recovers |
 | `sd-07-timetable-load-failure.spec.js` | Try again while still offline keeps the error and the button |
 
-## Settings & Export (SE) — 23 tests
+## Settings & Export (SE) — 27 tests
 
 | Spec file | Test |
 |---|---|
@@ -218,6 +218,7 @@ npx playwright show-report   # video, trace and screenshots after a run
 | `se-09-csv-formula-injection.spec.js` | SE-09 — formula injection character is escaped with apostrophe in exported CSV |
 | `se-10-notification-email-loads.spec.js` | SE-10 — notification email field is populated on dashboard load |
 | `se-11-notification-email-saves.spec.js` | SE-11 — admin saves notification email and value persists to DB |
+| `se-11-notification-email-saves.spec.js` | SE-11b — a mistyped notification email is refused and the old one kept (#132) |
 | `se-12-booking-reserved-email.spec.js` | Edge Function called with correct recipient, subject, and isTest flag |
 | `se-13-booking-confirmed-email.spec.js` | Edge Function called with typed confirmed_booking payload on confirm |
 | `se-14-admin-alert-email.spec.js` | Admin alert email sent on new-client reserve — correct payload and PAR-Q flag |
@@ -230,6 +231,9 @@ npx playwright show-report   # video, trace and screenshots after a run
 | `se-20-stripe-pk-saves-reloads.spec.js` | SE-20: Stripe publishable key saves and reloads correctly |
 | `se-21-failed-save-error-toast.spec.js` | SE-21 — signed-out save is rejected and shows an error toast |
 | `se-22-test-mode-skips-resend.spec.js` | isTest send returns the no-send sentinel id and still echoes the template |
+| `se-23-reply-to.spec.js` | valid address used, missing or malformed ignored |
+| `se-23-reply-to.spec.js` | deployed send-email replies to the Settings notification email |
+| `se-23-reply-to.spec.js` | no email template points customers at bookings@ |
 
 ## Edge Cases (EC) — 15 tests
 

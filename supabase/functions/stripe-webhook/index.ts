@@ -189,7 +189,7 @@ function buildRefundConfirmedClientEmailHtml(opts: {
     + `</table>`
     + `</td></tr>`
     + `<tr><td style="background:#eef5f5;padding:16px 32px;text-align:center;">`
-    + `<div style="font-size:11px;color:#8aabab;line-height:1.6;">If you have any questions, please reply to this email or contact Louise at <a href="mailto:bookings@lg-pilates.co.uk" style="color:#3a8a8a;text-decoration:none;">bookings@lg-pilates.co.uk</a><br>LG Pilates &middot; Baildon &amp; Guiseley</div>`
+    + `<div style="font-size:11px;color:#8aabab;line-height:1.6;">If you have any questions, just reply to this email.<br>LG Pilates &middot; Baildon &amp; Guiseley</div>`
     + `</td></tr>`
     + `</table></td></tr></table></body></html>`;
 }
