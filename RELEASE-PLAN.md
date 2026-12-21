@@ -8,7 +8,9 @@ Last updated: 21 Dec 2026 · Written with Claude Code (session 62, revised sessi
 > The website repo's deploy ticket (`lg-pilates-website` #22) has been folded into Phase 1 / [#64](https://github.com/mjones2420-netizen/lg-pilates-booking/issues/64) and closed. Do not create parallel deploy tickets in either repo.
 
 **The journey in one line:**
-New website (customers email Louise, same as today) → private pilot of the booking system with a few trusted customers (bank transfer) → booking system for everyone (bank transfer) → Stripe card payments → cancel old GoDaddy hosting.
+New website (customers email Louise, same as today) → private pilot of the booking system with a few trusted customers (bank transfer, hidden) → card payments switched on and tested (still hidden) → booking system for everyone. (Old GoDaddy hosting already cancelled.)
+
+**Hidden until the very last step (Mark, 21 Dec 2026):** from the move to Netlify until session 12, nothing on the website links to the booking system and Google is told to ignore it. Only people Louise sends the link to should know about it. Card payments are tested while it is still hidden.
 
 **Who does what:** each step is tagged **MARK** (you, usually in a dashboard), **CLAUDE** (done in a Claude Code session with your approval), or **LOUISE**.
 
@@ -18,7 +20,7 @@ New website (customers email Louise, same as today) → private pilot of the boo
 
 ## Launch sessions — "Start launch session N" (agreed 13 Dec 2026)
 
-The phases below, cut into working sessions. Mark starts one by saying **"Start launch session N"**. The same table, with every open ticket placed, is on the [Launch steps overview](https://claude.ai/artifact/VdarGrhxZgy1iBcJwHVso3) page. Sessions 1–8 = pilot-ready, target 31 Dec 2026 (may slip into early January over Christmas). Mark each session ✅ here and on the overview page when it finishes.
+The phases below, cut into working sessions. Mark starts one by saying **"Start launch session N"**. The [Launch steps overview](https://claude.ai/artifact/VdarGrhxZgy1iBcJwHVso3) page is the simple view: the next session in full, plus flows for the route to live and progress so far. The detail stays here. Sessions 1–8 = pilot-ready, target 31 Dec 2026 (may slip into early January over Christmas). Mark each session ✅ here and on the overview page when it finishes.
 
 | # | Session | What we do | Tickets | Mark brings |
 |---|---------|-----------|---------|-------------|
@@ -26,14 +28,14 @@ The phases below, cut into working sessions. Mark starts one by saying **"Start 
 | 2 | ✅ **DONE 15 Dec 2026.** "Messages you'll see" page + fix practice-payment return screen | Fix #131 first (test-mode payments lose `env=test` on the Stripe return, so the page checks PROD and wrongly says "couldn't secure your place"; full pipeline + new spec). Then screenshot every pop-up on TEST, explain each, add to Training Hub, republish | #131, #123 | A read-through |
 | 3 | ✅ **DONE 21 Dec 2026.** Booking email replies go to an inbox someone reads | Live (1ca9cc8): booking emails still come from bookings@, but replies go to the Notification email in the dashboard Settings (Mark's until the pilot). Proven with real bookings on the live site. Split out: #135 (session 9) and #136 (see below) | #132 | — |
 | 4 | Security check: report | Whole-system audit where it runs today; report only, no changes. Moved ahead of the Netlify move on 21 Dec 2026: most of the risk (database, logins, payments, functions) is the same wherever the page is hosted, and fixes published from GitHub Pages use no Netlify credits | #23 | Read the report and choose |
-| 5 | Security fixes | Fix what Mark chose; skip if the report is clean; may take two sessions. Anything that needs the new host waits for session 7 | #23 | — |
+| 5 | Security fixes | Fix what Mark chose; may take two sessions. Anything that needs the new host waits for session 7. **Do this one even if the report is clean:** add the `noindex` tag now, because the current GitHub Pages address has none (checked 21 Dec 2026), so Google could list it | #23 | — |
 | 6 | Move part 1: new address | Settle the Netlify credits question, then steps 15–18: Netlify site with noindex + build-skip rules, `book` CNAME, Edge Function origin check, smoke test | #65 | Netlify decision, Netlify + GoDaddy logins |
-| 7 | Move part 2: finishing touches + short security re-check | Steps 19a/19b/19c/19: security headers (full suite + Stripe test), header links, HetrixTools repoint, `DASHBOARD_URL`; then repo private. Finish with a short re-check of only what the move changed: headers, allowed origins, Stripe return links, DNS, nothing private being served. Then close #23 | #99, #113, #65, #104, #23 | Practice card payment, HetrixTools + GitHub settings |
+| 7 | Move part 2: finishing touches + short security re-check | Steps 19a/19b/19c/19: security headers (full suite + Stripe test), the booking page's own header links (they go FROM the booking page TO the website; the website still doesn't link to the booking system), HetrixTools repoint, `DASHBOARD_URL`; then turn off the old GitHub Pages address and make the repo private. Finish with a short re-check of only what the move changed: headers, noindex on every address it answers on (including `.netlify.app`), no link from the website, allowed origins, Stripe return links, DNS, nothing private being served. Then close #23 | #99, #113, #65, #104, #23 | Practice card payment, HetrixTools + GitHub settings |
 | 8 | Pilot-readiness checks | Prod waiting-list walkthrough re-run, step 19d Netlify credit check, Louise's bank details + dashboard practice, decide #124 and #115 | #3, #124, #65, #115 | Mark + Louise, ~1 hour |
 | 9 | Start the private pilot | Steps 20–22: **switch the Notification email in the dashboard Settings from Mark's to Louise's (moves both alerts and customer replies), then check a reply reaches her inbox and not junk, #135**, `payment_mode` → `bank_transfer` (Mark pastes), real test booking, Louise invites regulars | #66, #135 | Mark + Louise, list of regulars |
 | 10 | Pilot check-in (repeat) | Step 23: fix pilot feedback, every week or two for 1–2 blocks | #66 | Louise's feedback |
-| 11 | Open to everyone | Steps 24–26 + revisit one-page booking | #67, #15 | Sanity login |
-| 12 | Card payments + wrap-up | Fix #134 first (Mark Refunded clicked twice could refund a card payment twice), then steps 27–30, then close #70 and the phase issues, update both roadmap pages | #134, #68, #30, #70 | Stripe login, a bank card |
+| 11 | Card payments on, still hidden | Fix #134 first (Mark Refunded clicked twice could refund a card payment twice), then steps 27–30: live Stripe keys, `payment_mode` → `stripe`, one real card booking and refund. No link from the website and still `noindex`. The setting is one-or-the-other, so the pilot group pays by card from here | #134, #68, #30 | Stripe login, a bank card |
+| 12 | Open to everyone + wrap-up | Only when Mark and Louise are happy with cards: steps 24–26 (Book buttons, page wording, remove `noindex`), revisit one-page booking, then close #70 and the phase issues, update both roadmap pages | #67, #15, #70 | Sanity login |
 
 ### High and Medium tickets not tied to a session (checked against the board 21 Dec 2026)
 
@@ -160,25 +162,9 @@ Louise hand-picks a small group to book through the system for real. Everyone el
 
 ---
 
-## Phase 2b — Full launch · booking system for everyone · bank transfer
+## Phase 3 — Stripe card payments on · still hidden (runs BEFORE Phase 2b since 21 Dec 2026)
 
-| # | Who | Step |
-|---|-----|------|
-| 24 | MARK (or CLAUDE) | **Point every Book button at the booking system — no code change, no deploy.** In Sanity Studio (`lg-pilates.co.uk/admin`) → Site Settings → set `bookingUrl` to `https://book.lg-pilates.co.uk` and publish. The website was built for this flip (website #35): `BOOK_URL` falls back to the internal How-to-Book page while the field is empty, and `getSiteChrome().bookExternal` makes the links open in a new tab once it's set. Live within seconds. |
-| 25 | CLAUDE | Review the "How to Book" page copy so it reads correctly now that the buttons go to the booking system (the block-enquiry form can stay as a fallback — Mark's call at the time). |
-| 26 | CLAUDE | Remove the `noindex` tag from the booking site so Google can find it. |
-
-**Before starting 2b:** waiting-list fake-join fix ([#110](https://github.com/mjones2420-netizen/lg-pilates-booking/issues/110)) · second full security audit ([#23](https://github.com/mjones2420-netizen/lg-pilates-booking/issues/23)).
-
-**GATE:** bookings flowing smoothly from the general public for an agreed period (suggest one full block cycle).
-
-> **ROLLBACK (Phase 2b):** clear `siteSettings.bookingUrl` in Sanity and publish — every Book button reverts to the internal email-Louise page instantly. No deploy, no DNS, no database change. Re-hide the booking site if you want it invisible again. Honour existing bookings.
-
----
-
-## Phase 3 — Stripe card payments on
-
-**GATE before starting:** you and Louise are happy with the bank-transfer experience · the Stripe account is activated for live payments. (The old Phase 0 step 2 Keychain item was dropped 28 Sep 2026 — no longer a gate.)
+**GATE before starting:** the pilot went well and you and Louise are happy with it · #134 fixed · the booking site is still unlinked and `noindex` · the Stripe account is activated for live payments. (The old Phase 0 step 2 Keychain item was dropped 28 Sep 2026 — no longer a gate.)
 
 | # | Who | Step |
 |---|-----|------|
@@ -188,6 +174,22 @@ Louise hand-picks a small group to book through the system for real. Everyone el
 | 30 | MARK | Make one real low-value card booking yourself, then refund it from the dashboard — this proves checkout, the webhook, and the refund path all work live. |
 
 > **ROLLBACK (Phase 3):** flip `payment_mode` back to `bank_transfer` — takes effect instantly, no deploy, no DNS. Refund any card payments already taken (via the dashboard, or manually in Stripe if needed).
+
+---
+
+## Phase 2b — Full launch · booking system for everyone · card payments (the last step)
+
+| # | Who | Step |
+|---|-----|------|
+| 24 | MARK (or CLAUDE) | **Point every Book button at the booking system — no code change, no deploy.** In Sanity Studio (`lg-pilates.co.uk/admin`) → Site Settings → set `bookingUrl` to `https://book.lg-pilates.co.uk` and publish. The website was built for this flip (website #35): `BOOK_URL` falls back to the internal How-to-Book page while the field is empty, and `getSiteChrome().bookExternal` makes the links open in a new tab once it's set. Live within seconds. |
+| 25 | CLAUDE | Review the "How to Book" page copy so it reads correctly now that the buttons go to the booking system (the block-enquiry form can stay as a fallback — Mark's call at the time). |
+| 26 | CLAUDE | Remove the `noindex` tag from the booking site so Google can find it. |
+
+**Before starting 2b:** card payments tested with a real booking and refund (Phase 3) · waiting-list fake-join fix ([#110](https://github.com/mjones2420-netizen/lg-pilates-booking/issues/110)) · second full security audit ([#23](https://github.com/mjones2420-netizen/lg-pilates-booking/issues/23)).
+
+**GATE:** bookings flowing smoothly from the general public for an agreed period (suggest one full block cycle).
+
+> **ROLLBACK (Phase 2b):** clear `siteSettings.bookingUrl` in Sanity and publish — every Book button reverts to the internal email-Louise page instantly. No deploy, no DNS, no database change. Re-hide the booking site if you want it invisible again. Honour existing bookings.
 
 ---
 
@@ -211,5 +213,5 @@ Earliest: **~12 Oct 2026** (website live 12 Sep + 30 days). Independent of the b
 - **How do customers get from the website to the booking system?** One Sanity field (`siteSettings.bookingUrl`) at Phase 2b, step 24. No code change, no deploy — and clearing the field is the rollback.
 - **What happens to GoDaddy hosting?** Keep paying for it as the rollback until the new site is proven (30+ days), then cancel hosting only — Phase 4.
 - **Will GoDaddy email still work?** Yes. It's Microsoft 365, separate from hosting. Keep the domain, DNS, and M365 subscription and nothing changes. (From 6 Jun 2027 the inbox is due to be retired: see #136.)
-- **Does Stripe need anything removed for bank-transfer mode?** No. `payment_mode = bank_transfer` means Stripe is never contacted. Keys sit unused until Phase 3.
+- **Does Stripe need anything removed for bank-transfer mode?** No. `payment_mode = bank_transfer` means Stripe is never contacted. Keys sit unused until Phase 3 (session 11, before the public launch).
 - **What's the rollback?** Every phase has its own box above. The nuclear option at any point before Phase 4: restore the two DNS records → old website and email-Louise booking, exactly as today.
