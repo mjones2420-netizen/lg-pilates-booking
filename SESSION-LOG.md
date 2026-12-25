@@ -753,3 +753,11 @@ Website only (`lg-pilates-website` repo). `afc7b1a` — 7 WordPress URL 301 redi
 - **Report:** visual HTML report produced for Mark (scratchpad), each finding tagged with its ticket. No code, no prod writes, no test data left behind.
 - **Housekeeping:** RELEASE-PLAN.md session 4 marked done; #23 left OPEN (plan reuses it in sessions 5 and 7, closes it at session 7); SESSION-LOG + overview artifact updated. Git history "db url" hits confirmed as placeholders (`<password>`, `localhost`), not real creds.
 - **Next session:** "Start launch session 5" — #23 fixes (what Mark picks from the Security Review column) + add the `noindex` tag (do it even if the report is clean).
+
+## Session 126 (2026-12-25)
+- **Launch session 5 — part done. #138 live and closed (`6804014`).** `stripe-refund` and `send-email` now ask the database (`is_admin()` / `admin_users`) who is an admin, through the new `_shared/admin.ts`, instead of their own `ADMIN_EMAILS` secret. Fails closed. Prod functions: stripe-refund v6, send-email v19. `ADMIN_EMAILS` deleted from test and prod. No database or Stripe changes; `index.html` untouched.
+- **Checks:** code review found one mistake (a removed import in SEC-11), fixed; security review clean. New spec SEC-17 (x2); SEC-11's throwaway login moved to `helpers/non-admin-user.js`. First full run 376/377 (EC-06 timed out once waiting for the health questions, then passed 8/8 alone); second full run 377/377; CI green.
+- **Proven on prod with Mark's login** from the live page: a refund for a cancellation that doesn't exist returned 404 and an empty email returned 400, so both got past the admin check and nothing was sent or refunded. The prod admin list holds one login (Mark's), and `is_admin()` is identical on test and prod.
+- **Decision (Mark):** no two-factor on the dashboard login. #137 rewritten to a longer password only. Found on the way: two-factor was never "settings only", because `index.html` has no code step at login.
+- **Not done, still in session 5:** #137 (Mark raises the minimum length from 6 to 14 in Supabase, then sets a new password; not confirmed as started), #139 (new password for `backup_reader` + the `BACKUP_DB_URL` GitHub secret, then run a backup), and the `noindex` tag on index.html.
+- **Next session:** "Start launch session 5" again to finish those three. #140 waits for the move (sessions 6-7).
