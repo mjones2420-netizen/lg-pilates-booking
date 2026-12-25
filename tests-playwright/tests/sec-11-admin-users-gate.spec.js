@@ -29,8 +29,8 @@
 // production.
 
 const { test, expect } = require('@playwright/test');
-const { createClient } = require('@supabase/supabase-js');
 const { getPool } = require('./helpers/admin-db');
+const { createNonAdminUser, deleteAuthUser } = require('./helpers/non-admin-user');
 
 const url = process.env.TEST_SUPABASE_URL;
 const anonKey = process.env.TEST_SUPABASE_ANON_KEY;
@@ -42,60 +42,14 @@ test.describe('SEC-11 — admin_users gate rejects non-admin authenticated users
 
   test.afterEach(async () => {
     if (userId) {
-      await getPool().query('DELETE FROM auth.users WHERE id = $1', [userId]);
+      await deleteAuthUser(userId);
       userId = null;
     }
   });
 
   test('SEC-11 — non-admin authenticated user gets zero rows / rejected writes', async () => {
-    const userEmail = `sec11-${Date.now()}@test.example`;
-    const password = `Sec11Pw!${Date.now()}`;
-
-    // Insert the auth.users row directly (bcrypt via pgcrypto, matching
-    // GoTrue's own hashing) rather than going through client.auth.signUp —
-    // see file header for why.
-    // GoTrue's Go structs scan the token columns as plain (non-nullable)
-    // strings — a manually-inserted row must set them to '' rather than
-    // leaving them NULL, or password sign-in fails with a generic
-    // "Database error querying schema" ("converting NULL to string").
-    const { rows } = await getPool().query(
-      `INSERT INTO auth.users (
-         instance_id, id, aud, role, email, encrypted_password,
-         email_confirmed_at, created_at, updated_at,
-         raw_app_meta_data, raw_user_meta_data,
-         confirmation_token, recovery_token,
-         email_change_token_new, email_change_token_current,
-         email_change, phone_change, reauthentication_token
-       ) VALUES (
-         '00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated',
-         $1, crypt($2, gen_salt('bf')), now(), now(), now(),
-         '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb,
-         '', '', '', '', '', '', ''
-       ) RETURNING id`,
-      [userEmail, password]
-    );
-    userId = rows[0].id;
-    expect(userId, 'should have created a new auth user').toBeTruthy();
-
-    // GoTrue's password grant also expects an auth.identities row for the
-    // "email" provider — without it, sign-in fails with a generic
-    // "Database error querying schema".
-    await getPool().query(
-      `INSERT INTO auth.identities (
-         id, provider_id, user_id, identity_data, provider, created_at, updated_at
-       ) VALUES (
-         gen_random_uuid(), $1::text, $1::uuid, $2::jsonb, 'email', now(), now()
-       )`,
-      [userId, JSON.stringify({ sub: userId, email: userEmail, email_verified: false, phone_verified: false })]
-    );
-
-    const client = createClient(url, anonKey, {
-      auth: { persistSession: false, autoRefreshToken: false }
-    });
-
-    const { data: signInData, error: signInErr } = await client.auth.signInWithPassword({ email: userEmail, password });
-    expect(signInErr, 'sign-in should succeed for the freshly-created non-admin user').toBeNull();
-    expect(signInData.session, 'should have an authenticated session to test the gate against').toBeTruthy();
+    const { userId: id, client } = await createNonAdminUser('sec11');
+    userId = id;
 
     // Reads: RLS silently filters, no error, zero rows.
     const { data: custRows, error: custErr } = await client.from('customers').select('id').limit(5);

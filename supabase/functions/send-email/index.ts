@@ -31,9 +31,9 @@
 //
 //   ADMIN (raw) path — any other call:
 //     Caller supplies { to, subject, html }. Requires a real authenticated
-//     admin JWT (anon key is rejected). Only Louise can log in, so a verified
-//     token implies admin. Used for the confirmed / block / cancellation /
-//     refund emails, all triggered from the dashboard.
+//     admin JWT (anon key is rejected; admin_users decides who is an admin,
+//     #138). Used for the confirmed / block / cancellation / refund emails,
+//     all triggered from the dashboard.
 //
 // In test mode (isTest: true) the Resend API is not called at all — the
 // function returns a synthetic success ({ id: 'test-mode-no-send' }) plus the
@@ -42,6 +42,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { isAdminToken } from '../_shared/admin.ts';
 import { resolveBlockDates } from './block-dates.mjs';
 import { resolveReplyTo } from './reply-to.mjs';
 
@@ -546,8 +547,7 @@ async function requireTrustedCaller(
     if (userErr || !userData?.user) {
       return json({ error: 'Unauthorized' }, 401, req);
     }
-    const adminEmails = (Deno.env.get('ADMIN_EMAILS') || '').split(',').map((e) => e.trim().toLowerCase());
-    if (!adminEmails.includes((userData.user.email || '').toLowerCase())) {
+    if (!(await isAdminToken(supabaseUrl, supabaseServiceKey, token))) {
       return json({ error: 'Forbidden' }, 403, req);
     }
   }

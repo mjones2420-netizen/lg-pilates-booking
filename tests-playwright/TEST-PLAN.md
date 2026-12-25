@@ -1,7 +1,7 @@
 # LG Pilates Booking System — Test Plan
 
-**Last updated:** 21 Dec 2026
-**Total tests:** 375
+**Last updated:** 25 Dec 2026
+**Total tests:** 377
 **Test framework:** Playwright
 **Test database:** `lg-pilates-test` (Supabase project `ngzfhamjuviwfwuncrjo`)
 
@@ -270,7 +270,7 @@ npx playwright show-report   # video, trace and screenshots after a run
 | `blw-09-pending-refund-warning.spec.js` | orange warning banner appears when a cancellation is awaiting a refund decision |
 | `blw-09-pending-refund-warning.spec.js` | orange warning disappears after cancellation is marked as refunded |
 
-## Security (SEC) — 37 tests
+## Security (SEC) — 39 tests
 
 | Spec file | Test |
 |---|---|
@@ -311,6 +311,8 @@ npx playwright show-report   # video, trace and screenshots after a run
 | `sec-16-waitlist-join-rate-limit.spec.js` | SEC-16c — same IP is throttled after the limit; isTest bypasses it |
 | `sec-16-waitlist-join-rate-limit.spec.js` | SEC-16d — a caller-supplied X-Forwarded-For does not buy a fresh budget |
 | `sec-16-waitlist-join-rate-limit.spec.js` | SEC-16e — the function applies the browser field rules itself |
+| `sec-17-functions-use-admin-users.spec.js` | SEC-17a — a logged-in non-admin is refused by both functions |
+| `sec-17-functions-use-admin-users.spec.js` | SEC-17b — adding the login to admin_users is enough for both functions |
 
 ## Stripe (ST) — 32 tests
 

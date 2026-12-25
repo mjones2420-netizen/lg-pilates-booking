@@ -17,6 +17,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { isAdminToken } from "../_shared/admin.ts";
 
 const ALLOWED_ORIGINS = [
   "https://mjones2420-netizen.github.io",
@@ -67,8 +68,7 @@ serve(async (req) => {
     if (userErr || !userData?.user) {
       return json({ error: "Unauthorized" }, 401, req);
     }
-    const adminEmails = (Deno.env.get("ADMIN_EMAILS") || "").split(",").map(e => e.trim().toLowerCase());
-    if (!adminEmails.includes((userData.user.email || "").toLowerCase())) {
+    if (!(await isAdminToken(supabaseUrl, supabaseServiceKey, token))) {
       return json({ error: "Forbidden" }, 403, req);
     }
 
