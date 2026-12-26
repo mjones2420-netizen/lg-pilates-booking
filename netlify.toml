@@ -10,3 +10,20 @@
 [build]
   command = "rm -rf dist && mkdir dist && cp index.html health.txt dist/"
   publish = "dist"
+
+# Browser security rules for every page (#99). Explained in plain terms:
+# content-security-policy = which outside sources the page may load from and talk to.
+# Allowed: this site, Google Fonts, the jsDelivr CDN (Supabase + Tabler icons),
+# Sentry error reporting, Supabase (database + Edge Functions).
+# 'unsafe-inline' scripts stay on because index.html has ~130 inline onclick handlers.
+# The supabase-js entry names an exact version: change it here whenever the
+# version in index.html changes, or the browser will block the library.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/ https://browser.sentry-cdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self'; connect-src 'self' https://mrlooyixnlxzcfmvnqme.supabase.co https://ngzfhamjuviwfwuncrjo.supabase.co https://*.ingest.de.sentry.io; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
