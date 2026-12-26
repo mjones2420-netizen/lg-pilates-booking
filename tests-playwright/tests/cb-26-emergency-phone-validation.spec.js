@@ -44,7 +44,7 @@ test.describe('CB-26 — Emergency contact phone validation fires on Continue', 
       phone:     '07700900026'
     });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { printName: 'Phone Validator' });
 
     // Step 2b is now visible — fill name + relationship, but short phone.

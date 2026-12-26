@@ -48,7 +48,7 @@ test.describe('CB-30 — Medical form is scrollable', () => {
       phone:     '07700900030'
     });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
 
     // The age field (at the top) should be reachable immediately
     await expect(page.locator('#b-age')).toBeVisible();

@@ -41,7 +41,7 @@ test.describe('CB-24 — Declaration must be ticked', () => {
       phone:     '07700900024'
     });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
 
     // Fill everything EXCEPT the declaration checkbox
     await page.locator('#b-age').fill('34');

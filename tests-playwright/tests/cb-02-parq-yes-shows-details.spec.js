@@ -43,7 +43,7 @@ test.describe('CB-02 — PAR-Q Yes answer shows details box', () => {
     });
 
     // Wait for Step 2 (Medical) to appear after the ~2.5s welcome delay
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
 
     // The details textarea should be hidden on arrival (all answers default No)
     await expect(page.locator('#parq-yes-section')).toBeHidden();

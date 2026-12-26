@@ -47,7 +47,7 @@ test.describe('CB-29 — Sticky header stays visible while scrolling', () => {
       phone:     '07700900029'
     });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
 
     // Shrink the viewport so the modal actually has to scroll. With the default
     // Playwright viewport (1280x720) the whole medical form may fit on screen

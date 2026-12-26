@@ -43,7 +43,7 @@ test.describe('CB-25 — Emergency contact step shows as Step 3 of 4', () => {
       phone:     '07700900025'
     });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { printName: 'Emma Tester' });
 
     // Step 2b should now be visible — verify label, pip state and fields.

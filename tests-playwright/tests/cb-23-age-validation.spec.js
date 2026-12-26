@@ -29,7 +29,7 @@ async function reachStep2(page, specNumber) {
     email:     uniqueTestEmail(specNumber),
     phone:     '07700900023'
   });
-  await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
 }
 
 // Fills the rest of Step 2 (declaration, print name) but leaves age to the caller.

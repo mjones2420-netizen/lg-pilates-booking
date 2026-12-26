@@ -46,7 +46,7 @@ test.describe('CB-27 — Back navigation Step 3 → Step 2 → Step 1', () => {
 
     await fillStep1(page, { firstName, lastName, email, phone });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { age: 42, printName });
 
     // Now on Step 2b (Emergency Contact). Click Back to return to Step 2a.

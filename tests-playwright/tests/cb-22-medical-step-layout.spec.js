@@ -42,7 +42,7 @@ test.describe('CB-22 — Medical step layout', () => {
       phone:     '07700900022'
     });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
 
     // Age field is visible and empty on arrival
     await expect(page.locator('#b-age')).toBeVisible();

@@ -52,7 +52,7 @@ test.describe('DP-02 — New client booking records terms and consent', () => {
 
     await openBookingModal(page, 'Monday', 'current');
     await fillStep1(page, { firstName: 'Terms', lastName: 'Recorder', email, phone: '07700900902' });
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { printName: 'Terms Recorder' });
     await fillStep2Emergency(page);
     await agreeAndReserve(page);

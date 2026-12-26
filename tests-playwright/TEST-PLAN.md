@@ -1,7 +1,7 @@
 # LG Pilates Booking System — Test Plan
 
-**Last updated:** 25 Dec 2026
-**Total tests:** 377
+**Last updated:** 26 Dec 2026
+**Total tests:** 378
 **Test framework:** Playwright
 **Test database:** `lg-pilates-test` (Supabase project `ngzfhamjuviwfwuncrjo`)
 
@@ -190,7 +190,7 @@ npx playwright show-report   # video, trace and screenshots after a run
 | `acl-01-clients-tab-lists-customers.spec.js` | Clients tab renders the customer table with all seeded fixture clients |
 | `acl-02-priority-badges-display.spec.js` | overall Priority column shows Manual / Auto / Standard badges per client state |
 
-## Schedule Display (SD) — 8 tests
+## Schedule Display (SD) — 9 tests
 
 | Spec file | Test |
 |---|---|
@@ -202,6 +202,7 @@ npx playwright show-report   # video, trace and screenshots after a run
 | `sd-06-class-without-blocks-hidden.spec.js` | hiding a class's only visible block removes it from the grid |
 | `sd-07-timetable-load-failure.spec.js` | failed load shows Try again, not "No classes available", and Try again recovers |
 | `sd-07-timetable-load-failure.spec.js` | Try again while still offline keeps the error and the button |
+| `sd-08-hidden-from-search.spec.js` | page head carries a robots noindex tag |
 
 ## Settings & Export (SE) — 27 tests
 

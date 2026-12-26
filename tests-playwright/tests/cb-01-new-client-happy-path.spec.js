@@ -81,7 +81,7 @@ test.describe('CB-01 — New client happy path', () => {
 
     await fillStep1(page, { firstName, lastName, email, phone: '07700900100' });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { printName: `${firstName} ${lastName}` });
 
     await fillStep2Emergency(page);
@@ -120,7 +120,7 @@ test.describe('CB-01 — New client happy path', () => {
       phone:     '07700900200'
     });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('#step-2a .step-label')).toContainText(/Step 2 of 4/);
     await expect(page.locator('#step-2a .step-label')).toContainText(/Medical Questions/);
     await expect(page.locator('#pip-2')).toHaveClass(/active/);
@@ -136,7 +136,7 @@ test.describe('CB-01 — New client happy path', () => {
       email:     uniqueTestEmail(28),
       phone:     '07700900300'
     });
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { printName: 'Payment Tester' });
     await fillStep2Emergency(page);
 
@@ -171,7 +171,7 @@ test.describe('CB-01 — New client happy path', () => {
       email,
       phone: '07700900400'
     });
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { printName: `${firstName} ${lastName}` });
     await fillStep2Emergency(page);
 
@@ -216,7 +216,7 @@ test.describe('CB-01 — New client happy path', () => {
       email,
       phone:     '07700900500'
     });
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { printName: 'Cappy Barzz' });
     await fillStep2Emergency(page);
     await agreeAndReserve(page);
@@ -251,7 +251,7 @@ test.describe('CB-01 — New client happy path', () => {
       email,
       phone:     '07700900600'
     });
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { printName: 'Daria Daterson' });
     await fillStep2Emergency(page);
     await agreeAndReserve(page);

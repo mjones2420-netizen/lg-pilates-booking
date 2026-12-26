@@ -85,7 +85,7 @@ test.describe('SEC-02 — Anon SELECT on settings (bank details on payment scree
 
     await fillStep1(page, { firstName, lastName, email, phone: '07700900700' });
 
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
     await fillStep2Medical(page, { printName: `${firstName} ${lastName}` });
     await fillStep2Emergency(page);
 

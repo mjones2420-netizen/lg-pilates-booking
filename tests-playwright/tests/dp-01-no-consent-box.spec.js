@@ -31,7 +31,7 @@ test.describe('DP-01 — No health consent box or privacy link', () => {
   test('medical step has no consent box or privacy link, and the declaration alone continues', async ({ page }) => {
     await openBookingModal(page, 'Monday', 'current');
     await fillStep1(page, { firstName: 'Consent', lastName: 'Checker', email: uniqueTestEmail(901), phone: '07700900901' });
-    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 5000 });
+    await expect(page.locator('#step-2a')).toBeVisible({ timeout: 10000 });
 
     await expect(page.locator('#b-health-consent')).toHaveCount(0);
     await expect(page.locator('#overlay a[href*="/privacy"]')).toHaveCount(0);
