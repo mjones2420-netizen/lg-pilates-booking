@@ -1,7 +1,7 @@
 # LG Pilates — Release Plan
 ### New website + phased booking-system rollout
 
-Last updated: 21 Dec 2026 · Written with Claude Code (session 62, revised sessions 84/96/100/124/125)
+Last updated: 26 Dec 2026 · Written with Claude Code (session 62, revised sessions 84/96/100/124/125/127)
 
 > **This is the single source of truth for the whole release — both the website and the booking system.**
 > Tracked by [#70](https://github.com/mjones2420-netizen/lg-pilates-booking/issues/70) → phase issues #63–#69.
@@ -28,7 +28,7 @@ The phases below, cut into working sessions. Mark starts one by saying **"Start 
 | 2 | ✅ **DONE 15 Dec 2026.** "Messages you'll see" page + fix practice-payment return screen | Fix #131 first (test-mode payments lose `env=test` on the Stripe return, so the page checks PROD and wrongly says "couldn't secure your place"; full pipeline + new spec). Then screenshot every pop-up on TEST, explain each, add to Training Hub, republish | #131, #123 | A read-through |
 | 3 | ✅ **DONE 21 Dec 2026.** Booking email replies go to an inbox someone reads | Live (1ca9cc8): booking emails still come from bookings@, but replies go to the Notification email in the dashboard Settings (Mark's until the pilot). Proven with real bookings on the live site. Split out: #135 (session 9) and #136 (see below) | #132 | — |
 | 4 | ✅ **DONE 21 Dec 2026.** Security check: report | Deep whole-system audit; report only, nothing changed. Verdict: foundations sound — every live break-in attempt on TEST (reading other people's data, admin-only actions, email relay, price tampering) was refused. 8 findings: 4 already ticketed (#134, #124, #104, #23), 4 new ones raised in a new **Security Review** board column — #137 admin login (longer password; Mark decided against two-factor on 25 Dec; leaked-password check needs a paid Supabase plan, so parked), #138 one admin list, #139 rotate the backup login, #140 trim old trusted addresses. Visual report produced for Mark | #23, #137–#140 | Report read; fixes chosen for session 5 |
-| 5 | Security fixes (**part done 25 Dec 2026**) | ✅ #138 one admin list is live. **Still to do:** #137 longer dashboard password, #139 change the backup login's password, and the `noindex` tag. #140 waits for the move (sessions 6-7). Anything that needs the new host waits for session 7. **Do this one even if the report is clean:** add the `noindex` tag now, because the current GitHub Pages address has none (checked 21 Dec 2026), so Google could list it | #23, #137, #138, #139 | Supabase + GitHub logins, a password manager |
+| 5 | ✅ **DONE 26 Dec 2026.** Security fixes | #138 one admin list (live 25 Dec). #137: minimum password length on PROD raised from 6 to 14; Mark confirmed the dashboard password already meets it, so it was not changed. `noindex` tag live on the booking page (`3372ed5`, spec SD-08). #139 closed after review with no password change (no sign of exposure; change it only if it is ever exposed). #140 waits for the move (sessions 6-7). #23 stays open until the re-check in session 7 | #23, #137, #138, #139 | Done |
 | 6 | Move part 1: new address | Settle the Netlify credits question, then steps 15–18: Netlify site with noindex + build-skip rules, `book` CNAME, Edge Function origin check, smoke test | #65 | Netlify decision, Netlify + GoDaddy logins |
 | 7 | Move part 2: finishing touches + short security re-check | Steps 19a/19b/19c/19: security headers (full suite + Stripe test), the booking page's own header links (they go FROM the booking page TO the website; the website still doesn't link to the booking system), HetrixTools repoint, `DASHBOARD_URL`; then turn off the old GitHub Pages address and make the repo private. Finish with a short re-check of only what the move changed: headers, noindex on every address it answers on (including `.netlify.app`), no link from the website, allowed origins, Stripe return links, DNS, nothing private being served. Then close #23 | #99, #113, #65, #104, #23 | Practice card payment, HetrixTools + GitHub settings |
 | 8 | Pilot-readiness checks | Prod waiting-list walkthrough re-run, step 19d Netlify credit check, Louise's bank details + dashboard practice, decide #124 and #115 | #3, #124, #65, #115 | Mark + Louise, ~1 hour |
@@ -127,7 +127,7 @@ Moves the booking system from GitHub Pages to its final home at `book.lg-pilates
 
 | # | Who | Step |
 |---|-----|------|
-| 15 | CLAUDE + MARK | Create a second Netlify site from the booking-system repo. Add a "noindex" tag while hidden so Google ignores it. |
+| 15 | CLAUDE + MARK | Create a second Netlify site from the booking-system repo. The "noindex" tag is already in index.html (since 26 Dec 2026), so Google ignores it. Check it shows on the new address. |
 | 16 | MARK | GoDaddy DNS → add a **CNAME** record: `book` → the booking site's `.netlify.app` address. Add `book.lg-pilates.co.uk` as the custom domain in Netlify. |
 | 17 | CLAUDE | Verify the deployed Supabase Edge Functions (test AND prod) really allow `book.lg-pilates.co.uk` — the repo copies do, but deployed versions must be spot-checked (lesson from #33/#42). Then smoke-test a booking flow on the new address. |
 | 18 | — | Reminder: hidden = unlinked + no Google, **not** password-protected. Don't share the URL publicly. |
@@ -183,7 +183,7 @@ Louise hand-picks a small group to book through the system for real. Everyone el
 |---|-----|------|
 | 24 | MARK (or CLAUDE) | **Point every Book button at the booking system — no code change, no deploy.** In Sanity Studio (`lg-pilates.co.uk/admin`) → Site Settings → set `bookingUrl` to `https://book.lg-pilates.co.uk` and publish. The website was built for this flip (website #35): `BOOK_URL` falls back to the internal How-to-Book page while the field is empty, and `getSiteChrome().bookExternal` makes the links open in a new tab once it's set. Live within seconds. |
 | 25 | CLAUDE | Review the "How to Book" page copy so it reads correctly now that the buttons go to the booking system (the block-enquiry form can stay as a fallback — Mark's call at the time). |
-| 26 | CLAUDE | Remove the `noindex` tag from the booking site so Google can find it. |
+| 26 | CLAUDE | Remove the `noindex` tag from the booking site so Google can find it, and delete spec SD-08, which checks for it. |
 
 **Before starting 2b:** card payments tested with a real booking and refund (Phase 3) · waiting-list fake-join fix ([#110](https://github.com/mjones2420-netizen/lg-pilates-booking/issues/110)) · second full security audit ([#23](https://github.com/mjones2420-netizen/lg-pilates-booking/issues/23)).
 

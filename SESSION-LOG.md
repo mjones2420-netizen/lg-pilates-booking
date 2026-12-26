@@ -761,3 +761,13 @@ Website only (`lg-pilates-website` repo). `afc7b1a` — 7 WordPress URL 301 redi
 - **Decision (Mark):** no two-factor on the dashboard login. #137 rewritten to a longer password only. Found on the way: two-factor was never "settings only", because `index.html` has no code step at login.
 - **Not done, still in session 5:** #137 (Mark raises the minimum length from 6 to 14 in Supabase, then sets a new password; not confirmed as started), #139 (new password for `backup_reader` + the `BACKUP_DB_URL` GitHub secret, then run a backup), and the `noindex` tag on index.html.
 - **Next session:** "Start launch session 5" again to finish those three. #140 waits for the move (sessions 6-7).
+
+## Session 127 (2026-12-26)
+- **Launch session 5 finished.** No database, Stripe or Edge Function changes.
+- **`noindex` tag live (`3372ed5`):** one `<meta name="robots" content="noindex">` in index.html, so Google ignores the booking page while it is hidden. New spec SD-08. Both come out in launch session 12. Code review clean; live page hash matched; CI green. No Training Hub lesson affected.
+- **Health form tests given a longer wait:** the step after "Your details" appears after the customer lookup plus a fixed 2.5 second welcome message. When the TEST lookup took 3 to 4 seconds the total passed the 5 second limit (CB-23 failed in one full run, CB-02 in the next). Raised to 10 seconds in 18 places across 13 specs. Not a booking fault.
+- **Full runs:** 377/378, 377/378, 366/378, then 378/378. The 12 failures in the third run were all inside a four minute connection drop on the Mac (11:39 to 11:43 UTC: DNS lookups and connections to Supabase failed).
+- **#137 closed:** Mark raised the PROD minimum password length from 6 to 14 and confirmed the dashboard password is already longer, unique and hard to guess, so it was not changed. Setting reported by Mark, not read back.
+- **#139 closed with no change (Mark's decision):** no sign the backup login's password was exposed. Mark deleted his saved queries in the Supabase SQL Editor as a tidy-up. Change the password only if it is ever exposed.
+- **Still open from the security review:** #140 (during the move) and #23 (closes after the re-check in session 7).
+- **Next session:** "Start launch session 6": the Netlify credits decision first, then the new address (#65). Mark needs the Netlify and GoDaddy logins.
