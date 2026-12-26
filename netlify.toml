@@ -1,0 +1,12 @@
+# Netlify settings for the booking system (book.lg-pilates.co.uk).
+#
+# Releases are deliberate: Netlify's production branch is `live`, not `main`.
+# Pushing to main never deploys here. To release, move `live` up to main and push it.
+# Each production deploy costs 15 credits from an allowance shared with the website.
+#
+# Only the files copied below are published. Never publish the repo root: it
+# holds internal notes, SQL and test files.
+
+[build]
+  command = "rm -rf dist && mkdir dist && cp index.html health.txt dist/"
+  publish = "dist"

@@ -13,3 +13,4 @@ context_old.txt
 # python3 -m http.server 8000 command already documented in CLAUDE.md.
 .claude/launch.json
 .claude/skills/test-progress/
+dist/
