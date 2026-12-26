@@ -783,3 +783,14 @@ Website only (`lg-pilates-website` repo). `afc7b1a` — 7 WordPress URL 301 redi
 - **Full test suite not run:** no product code changed.
 - **Two copies until session 7:** the old GitHub Pages address updates on every push to `main`; the new one only on a release.
 - **Next session:** "Start launch session 7": security headers (#99), header links (#113), HetrixTools monitor, `DASHBOARD_URL`, turn off the old address, make the repo private (#104), short security re-check (#23, #140), and check Sentry error alerts still arrive from the new address. Mark needs a practice card payment plus the HetrixTools and GitHub logins.
+
+## Session 129 (2026-12-26)
+- **Launch session 7 started: 2 of its steps built, tested and on `main`. Nothing released to `book.lg-pilates.co.uk` yet.** No database schema, Stripe or Edge Function changes.
+- **Security headers (#99, `9ad2317`):** set in `netlify.toml`. They limit which outside sources the page can load from and send to, and stop other sites framing it. Code review tightened the approved list (supabase-js by exact version instead of the whole jsDelivr CDN; unused websocket, data and blob entries removed). Security review clean.
+- **Known limit, Mark's decision to leave for later:** inline scripts stay allowed, because about 130 lines of index.html have click handlers written into the page. Closing it means rewriting those. No ticket raised yet.
+- **How the headers were tested:** the usual local server doesn't send them, so a small one-off server added the `netlify.toml` headers. Timetable, fonts and icons loaded, the Sentry script and connection were allowed, an unapproved script was blocked. Full suite 378/378 with the headers on.
+- **Practice card payment (Mark, TEST database):** paid and confirmed. His first try went through as a bank transfer, most likely because the tab was opened before the test setting was switched (the page reads it only on load). Setting put back to bank transfer.
+- **Header links (#113, `7be676e`):** logo, desktop menu and phone menu now go to `lg-pilates.co.uk`. New spec SD-09. Code review clean, full suite 379/379, again with the headers on.
+- **Found for step 19:** `send-email` has a second old address, `DEFAULT_APP_URL` (fallback for waiting-list offer links). Change it together with `DASHBOARD_URL`.
+- **Slip:** Claude tried to set the review marker before any review had run. It was blocked; both reviews were then done before any tests.
+- **Next session:** "Start launch session 7" again. Release `main` to `live` first (Mark's OK, check the Netlify credits, 15 per release), check headers and links on the real address, close #99 and #113. Then the HetrixTools monitor, `send-email` addresses, #140, check Sentry alerts arrive from the new address, turn off the old address and make the repo private (#104), and the short security re-check (#23).
