@@ -771,3 +771,15 @@ Website only (`lg-pilates-website` repo). `afc7b1a` — 7 WordPress URL 301 redi
 - **#139 closed with no change (Mark's decision):** no sign the backup login's password was exposed. Mark deleted his saved queries in the Supabase SQL Editor as a tidy-up. Change the password only if it is ever exposed.
 - **Still open from the security review:** #140 (during the move) and #23 (closes after the re-check in session 7).
 - **Next session:** "Start launch session 6": the Netlify credits decision first, then the new address (#65). Mark needs the Netlify and GoDaddy logins.
+
+## Session 128 (2026-12-26)
+- **Launch session 6 finished: the booking system is live, still hidden, at `book.lg-pilates.co.uk`.** No change to `index.html`, the database, Stripe or Edge Functions.
+- **Netlify credits (Mark's decision):** stay on the free plan and release only on purpose. Netlify deploys from a new `live` branch; pushes to `main` cost nothing. Real usage read from Netlify on 26 Dec: website 64.2 credits in 19 days (30 deploys, 21.2 web requests, 10.3 compute, 2.7 bandwidth). Estimate for both sites at 4 releases each a month: about 180 of 300.
+- **`netlify.toml` (`5d4ddaf`):** publishes only `index.html` and `health.txt`. Ten private paths spot-checked on the new site, all 404. Code review clean.
+- **Netlify added a "Powered by Netlify" badge script to the page**, found because the live page hash didn't match. Mark switched it off; the hash then matched.
+- **Mark set up** the Netlify project, the custom domain and the GoDaddy CNAME `book`. HTTPS working. Website A record and Microsoft 365 MX record unchanged.
+- **Edge Functions:** all five browser-facing functions accept the new address on test and prod; a made-up address is not accepted.
+- **Practice bookings on the new address (TEST database, one-off script, not a spec):** bank transfer booking saved with its health form; card booking reached Stripe's test page and its back link returns to the new address in test mode; dashboard login page opens (no login made). No payment made. Test customers removed and the payment setting restored.
+- **Full test suite not run:** no product code changed.
+- **Two copies until session 7:** the old GitHub Pages address updates on every push to `main`; the new one only on a release.
+- **Next session:** "Start launch session 7": security headers (#99), header links (#113), HetrixTools monitor, `DASHBOARD_URL`, turn off the old address, make the repo private (#104), short security re-check (#23, #140), and check Sentry error alerts still arrive from the new address. Mark needs a practice card payment plus the HetrixTools and GitHub logins.
